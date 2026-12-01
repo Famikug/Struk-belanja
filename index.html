@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cetak Struk</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#ececec;
+    margin:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.form{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    background:#000;
+    color:#fff;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#333;
+}
+
+.struk{
+    width:300px;
+    margin:auto;
+    background:#fff;
+    padding:15px;
+    font-family:"Courier New", monospace;
+    color:#000;
+    border:1px solid #ddd;
+}
+
+.center{
+    text-align:center;
+}
+
+.garis{
+    border-top:1px dashed #000;
+    margin:8px 0;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+}
+
+@media print{
+    .form{
+        display:none;
+    }
+
+    body{
+        background:#fff;
+    }
+
+    .struk{
+        width:58mm;
+        border:none;
+        padding:0;
+        font-size:12px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="form">
+
+<h2>Cetak Struk</h2>
+
+<input type="text" id="toko" placeholder="Nama Toko">
+
+<input type="text" id="barang" placeholder="Nama Barang">
+
+<input type="number" id="harga" placeholder="Harga">
+
+<input type="number" id="jumlah" placeholder="Jumlah">
+
+<button onclick="buatStruk()">Buat Struk</button>
+
+<button onclick="window.print()">Cetak / Simpan PDF</button>
+
+</div>
+
+<div class="struk">
+
+<div class="center">
+<b id="namaToko">NAMA TOKO</b>
+</div>
+
+<div class="garis"></div>
+
+<div id="tanggal"></div>
+<div id="jam"></div>
+
+<div class="garis"></div>
+
+<div class="row">
+<span>Barang</span>
+<span id="namaBarang">-</span>
+</div>
+
+<div class="row">
+<span>Harga</span>
+<span id="hargaBarang">Rp0</span>
+</div>
+
+<div class="row">
+<span>Jumlah</span>
+<span id="jumlahBarang">0</span>
+</div>
+
+<div class="garis"></div>
+
+<div class="row">
+<b>Total</b>
+<b id="total">Rp0</b>
+</div>
+
+<div class="garis"></div>
+
+<div class="center">
+Terima Kasih
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function rupiah(angka){
+    return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function buatStruk(){
+
+    let toko=document.getElementById("toko").value;
+    let barang=document.getElementById("barang").value;
+    let harga=parseInt(document.getElementById("harga").value)||0;
+    let jumlah=parseInt(document.getElementById("jumlah").value)||0;
+
+    let total=harga*jumlah;
+
+    document.getElementById("namaToko").innerText=toko;
+    document.getElementById("namaBarang").innerText=barang;
+    document.getElementById("hargaBarang").innerText=rupiah(harga);
+    document.getElementById("jumlahBarang").innerText=jumlah;
+    document.getElementById("total").innerText=rupiah(total);
+
+    let sekarang=new Date();
+
+    document.getElementById("tanggal").innerHTML=
+    "Tanggal : "+sekarang.toLocaleDateString("id-ID");
+
+    document.getElementById("jam").innerHTML=
+    "Jam : "+sekarang.toLocaleTimeString("id-ID");
+
+}
+
+buatStruk();
+
+</script>
+
+</body>
+</html>
